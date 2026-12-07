@@ -44,6 +44,11 @@ RUN set -eux; \
     rocprof-sys-instrument --help >/dev/null; \
     rocprof-sys-sample --help >/dev/null
 
+COPY scripts/ /opt/scripts/
+RUN chmod +x /opt/scripts/*.sh
+
 WORKDIR /workspace
 
+# The base image starts "vllm serve" by default; clear it so we get a shell.
+ENTRYPOINT []
 CMD ["/bin/bash"]

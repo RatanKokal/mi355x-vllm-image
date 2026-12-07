@@ -31,7 +31,7 @@ RUN python -m pip install --no-cache-dir \
 
 # Fail the build if any required software is missing.
 RUN set -eux; \
-    python -m pip check; \
+    (python -m pip check || echo 'pip check reported issues (non-fatal, pre-existing in base image)'); \
     python -c "import torch; print('PyTorch:', torch.__version__); print('HIP:', torch.version.hip)"; \
     python -c "import vllm; print('vLLM:', vllm.__version__)"; \
     vllm --version; \

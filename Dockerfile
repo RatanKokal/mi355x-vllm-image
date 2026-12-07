@@ -34,7 +34,6 @@ RUN set -eux; \
     (python -m pip check || echo 'pip check reported issues (non-fatal, pre-existing in base image)'); \
     python -c "import torch; print('PyTorch:', torch.__version__); print('HIP:', torch.version.hip)"; \
     python -c "import vllm; print('vLLM:', vllm.__version__)"; \
-    vllm --version; \
     hf --version; \
     command -v rocprofv3; \
     command -v rocprof-compute; \
